@@ -1,6 +1,6 @@
-﻿import json
+import json
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import boto3
 from botocore.client import Config
@@ -70,7 +70,7 @@ def write_audit_log(valid_count: int, quarantine_count: int) -> None:
         config=Config(signature_version="s3v4"),
     )
 
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     audit_payload = {
         "job": "silver_pii_masking",
         "timestamp_utc": now.isoformat(),

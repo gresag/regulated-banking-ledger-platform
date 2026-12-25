@@ -1,8 +1,8 @@
-﻿import json
+import json
 import os
 import random
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import boto3
 from botocore.client import Config
@@ -14,7 +14,7 @@ fake = Faker("de_DE")
 def generate_transaction_pairs(num_pairs: int = 100, error_rate: float = 0.02) -> list[dict]:
     """Generate paired DEBIT/CREDIT SEPA entries plus intentional ~2% malformed rows."""
     records: list[dict] = []
-    now_iso = datetime.now(timezone.utc).isoformat()
+    now_iso = datetime.now(UTC).isoformat()
 
     for _ in range(num_pairs):
         tx_id = str(uuid.uuid4())
@@ -75,7 +75,7 @@ def upload_to_bronze(records: list[dict]) -> str:
         config=Config(signature_version="s3v4"),
     )
 
-    today = datetime.now(timezone.utc)
+    today = datetime.now(UTC)
     key = f"transactions/{today:%Y/%m/%d}/batch_{today:%H%M%S}.jsonl"
     payload = "\n".join(json.dumps(row, ensure_ascii=False) for row in records)
 

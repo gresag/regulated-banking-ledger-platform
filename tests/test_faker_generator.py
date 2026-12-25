@@ -1,4 +1,5 @@
-﻿import re
+import re
+
 from src.ingestion.banking_faker_producer import generate_transaction_pairs
 
 DE_IBAN_PATTERN = re.compile(r"^DE[0-9]{20}$")

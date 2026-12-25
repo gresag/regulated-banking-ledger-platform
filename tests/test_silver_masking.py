@@ -1,5 +1,6 @@
-﻿import pytest
+import pytest
 from pyspark.sql import SparkSession
+
 from src.spark_jobs.silver_pii_masking import apply_compliance_rules
 
 @pytest.fixture(scope="module")
