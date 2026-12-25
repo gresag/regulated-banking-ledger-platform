@@ -1,0 +1,16 @@
+﻿regulated_banking_ledger:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: 'ledger.duckdb'
+      extensions:
+        - httpfs
+        - parquet
+      settings:
+        s3_endpoint: 'localhost:9000'
+        s3_access_key_id: 'svc-dbt-read'
+        s3_secret_access_key: 'dbt-read-secret-key-2026'
+        s3_region: 'eu-central-1'
+        s3_use_ssl: false
+        s3_url_style: 'path'

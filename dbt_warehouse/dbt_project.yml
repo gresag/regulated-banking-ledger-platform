@@ -1,0 +1,17 @@
+﻿name: 'regulated_banking_ledger'
+version: '1.0.0'
+config-version: 2
+
+profile: 'regulated_banking_ledger'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  regulated_banking_ledger:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
