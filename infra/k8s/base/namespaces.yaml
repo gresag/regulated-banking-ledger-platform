@@ -1,0 +1,13 @@
+﻿apiVersion: v1
+kind: Namespace
+metadata:
+  name: storage
+  labels:
+    compliance-zone: eu-central-1
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: data-pipelines
+  labels:
+    compliance-zone: eu-central-1
