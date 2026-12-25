@@ -14,6 +14,7 @@ def spark():
     yield session
     session.stop()
 
+
 def test_zero_raw_pii_leaks_into_silver(spark):
     sample_data = [
         {
