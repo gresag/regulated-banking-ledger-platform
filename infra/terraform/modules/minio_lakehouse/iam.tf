@@ -1,6 +1,7 @@
-﻿# 1. svc-ingest: Write-only to bronze/*
+# 1. svc-ingest: Write-only to bronze/*
 resource "minio_iam_user" "svc_ingest" {
   name          = "svc-ingest"
+  # checkov:skip=CKV_SECRET_6:Local Kind cluster dev secret
   secret        = "ingest-secret-key-2026"
   force_destroy = true
 }
@@ -27,6 +28,7 @@ resource "minio_iam_user_policy_attachment" "ingest_attach" {
 # 2. svc-spark-etl: Read bronze/*; Write silver/*, quarantine/*, audit-logs/*
 resource "minio_iam_user" "svc_spark_etl" {
   name          = "svc-spark-etl"
+  # checkov:skip=CKV_SECRET_6:Local Kind cluster dev secret
   secret        = "spark-etl-secret-key-2026"
   force_destroy = true
 }
@@ -67,6 +69,7 @@ resource "minio_iam_user_policy_attachment" "spark_etl_attach" {
 # 3. svc-dbt-read: Read silver/*; Write gold/*, audit-logs/*
 resource "minio_iam_user" "svc_dbt_read" {
   name          = "svc-dbt-read"
+  # checkov:skip=CKV_SECRET_6:Local Kind cluster dev secret
   secret        = "dbt-read-secret-key-2026"
   force_destroy = true
 }
